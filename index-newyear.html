@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e2b24">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<title>Кофейня «Снегирь»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#c0283d;      /* клюквенный красный */
+    --gold:#e6b85c;
+    --fir:#0e2b24;         /* цвет ели — фон */
+    --fir2:#16403a;
+    --snow:#f5f8f7;
+    --ink:#14221e;
+    --muted:#66736e;
+    --line:#dde4e1;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    color:var(--snow);
+    background:radial-gradient(120% 70% at 50% 0%,var(--fir2) 0%,var(--fir) 60%) fixed,var(--fir);
+    min-height:100vh;min-height:100dvh;
+    padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(32px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+    -webkit-tap-highlight-color:transparent;
+  }
+  #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+  .wrap{position:relative;z-index:1;max-width:440px;margin:0 auto}
+
+  /* гирлянда */
+  .garland{position:relative;display:flex;justify-content:space-between;padding:0 10px;height:34px;margin:0 -4px}
+  .garland::before{
+    content:"";position:absolute;left:0;right:0;top:3px;height:10px;
+    border-bottom:2px solid #0a1b17;border-radius:0 0 50% 50%/0 0 100% 100%;
+  }
+  .bulb{
+    position:relative;width:12px;height:18px;margin-top:8px;border-radius:50% 50% 50% 50%/55% 55% 45% 45%;
+    background:var(--c);box-shadow:0 0 12px 2px var(--c);
+    animation:glow 2.8s ease-in-out infinite;
+  }
+  .bulb:nth-child(odd){margin-top:12px}
+  .bulb:nth-child(3n){animation-delay:.9s}
+  .bulb:nth-child(3n+1){animation-delay:1.7s}
+  @keyframes glow{0%,100%{opacity:1}50%{opacity:.55}}
+
+  /* шапка */
+  .head{text-align:center;padding:18px 0 26px}
+  .logo{
+    width:92px;height:92px;border-radius:50%;margin:0 auto 16px;
+    background:var(--accent);border:3px solid var(--gold);color:#fff;
+    display:grid;place-items:center;overflow:hidden;
+    font-family:'Playfair Display',Georgia,serif;font-size:42px;font-weight:700;
+    box-shadow:0 0 0 6px rgba(230,184,92,.18);
+  }
+  .logo img{width:100%;height:100%;object-fit:cover}
+  h1{font-family:'Playfair Display',Georgia,serif;font-size:32px;font-weight:700;line-height:1.15}
+  .tag{margin:8px auto 0;max-width:34ch;color:#c4d3ce;font-size:15px;line-height:1.5}
+  .count{
+    display:inline-block;margin-top:16px;padding:8px 16px;border-radius:999px;
+    background:rgba(230,184,92,.14);border:1px solid rgba(230,184,92,.45);
+    color:var(--gold);font-weight:600;font-size:14px;
+  }
+  .count[hidden]{display:none}
+
+  /* кнопки */
+  .links{display:flex;flex-direction:column;gap:10px}
+  .btn{
+    display:flex;align-items:center;gap:14px;width:100%;
+    background:var(--snow);color:var(--ink);border:0;border-radius:18px;
+    padding:14px 16px;text-decoration:none;
+    font:inherit;font-weight:600;font-size:16px;text-align:left;cursor:pointer;
+    transition:transform .12s ease,box-shadow .12s ease;
+    touch-action:manipulation;-webkit-appearance:none;appearance:none;
+    box-shadow:0 2px 0 rgba(0,0,0,.18);
+  }
+  .btn:active{transform:scale(.98)}
+  .btn:hover{box-shadow:0 0 0 2px var(--gold)}
+  .btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .ico{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:#fff}
+  .ico svg{width:24px;height:24px}
+  .btn small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
+  .chev{margin-left:auto;color:var(--muted);transition:transform .2s ease}
+  .btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+
+  .i-menu{background:var(--accent)}
+  .i-ig{background:linear-gradient(45deg,#f9a03f,#e1306c 55%,#833ab4)}
+  .i-wa{background:#25d366}
+  .i-2gis{background:#1da22f;font-weight:800;font-size:13px;letter-spacing:-.3px}
+  .i-map{background:#1c6e8c}
+
+  /* меню */
+  .menu{background:var(--snow);color:var(--ink);border-radius:18px;margin-top:-2px;overflow:hidden}
+  .menu[hidden]{display:none}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:12px;border-bottom:1px solid var(--line);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:none;min-height:44px;padding:0 16px;border-radius:999px;
+    border:1px solid var(--line);background:transparent;color:var(--ink);
+    font:inherit;font-size:14px;font-weight:600;cursor:pointer;
+    touch-action:manipulation;-webkit-appearance:none;appearance:none;
+  }
+  .tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .tab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .items{list-style:none;padding:4px 16px 8px}
+  .item{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .item:last-child{border-bottom:0}
+  .item b{display:block;font-weight:600;font-size:16px}
+  .item .d{display:block;color:var(--muted);font-size:13px;margin-top:3px;line-height:1.4}
+  .price{flex:none;font-weight:800;font-size:15px;color:var(--accent);white-space:nowrap}
+
+  .foot{text-align:center;margin-top:30px;color:var(--gold);font-family:'Playfair Display',Georgia,serif;font-size:18px}
+
+  @media (max-width:360px){
+    h1{font-size:26px}
+    .btn{padding:12px;gap:12px;font-size:15px}
+    .ico{width:40px;height:40px}
+    .item b{font-size:15px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<main class="wrap">
+  <div class="garland" id="garland" aria-hidden="true"></div>
+
+  <header class="head">
+    <div class="logo" id="logo"></div>
+    <h1 id="name"></h1>
+    <p class="tag" id="tagline"></p>
+    <span class="count" id="count" hidden></span>
+  </header>
+
+  <nav class="links" id="links" aria-label="Ссылки"></nav>
+  <section class="menu" id="menu" hidden aria-label="Меню"></section>
+
+  <p class="foot" id="foot"></p>
+</main>
+
+<script>
+/* ============================================================
+   НАСТРОЙКИ ЗАВЕДЕНИЯ — меняешь только этот блок
+   Пустая строка "" = кнопка не показывается
+   ============================================================ */
+const CONFIG = {
+  name: "Кофейня «Снегирь»",
+  tagline: "Глинтвейн, горячий шоколад и имбирное печенье. В декабре работаем с 9:00 до 23:00",
+  logo: "",                         // ссылка на логотип, или пусто — будет первая буква
+
+  instagram: "https://instagram.com/yourcafe",
+  whatsapp: "77001234567",          // без + и пробелов
+  whatsappText: "Здравствуйте! Хочу забронировать столик на праздники.",
+  gis: "https://2gis.kz/kostanay/firm/000000000",
+  location: "https://2gis.kz/kostanay/geo/000000000",
+  locationNote: "г. Костанай, ул. Байтурсынова, 12",
+
+  menu: [
+    { title: "Новогоднее", items: [
+      { name: "Глинтвейн безалкогольный", desc: "Вишня, апельсин, корица, 250 мл", price: "1 700 ₸" },
+      { name: "Какао с маршмеллоу",        desc: "Густое, бельгийский шоколад",     price: "1 800 ₸" },
+      { name: "Имбирный латте",            desc: "Имбирь, мёд, молоко, 300 мл",     price: "1 900 ₸" },
+      { name: "Пряник «Снегирь»",          desc: "Ручная роспись",                  price: "900 ₸" }
+    ]},
+    { title: "Кофе", items: [
+      { name: "Эспрессо", desc: "30 мл",                      price: "800 ₸" },
+      { name: "Капучино", desc: "250 мл",                     price: "1 400 ₸" },
+      { name: "Латте",    desc: "300 мл, сироп на выбор",     price: "1 600 ₸" },
+      { name: "Раф",      desc: "300 мл, сливки и ваниль",    price: "1 900 ₸" }
+    ]},
+    { title: "Десерты", items: [
+      { name: "Чизкейк «Снежок»", desc: "Белый шоколад и кокос, 130 г", price: "2 000 ₸" },
+      { name: "Медовик",          desc: "150 г",                        price: "1 500 ₸" },
+      { name: "Круассан",         desc: "С миндальным кремом",          price: "1 200 ₸" }
+    ]},
+    { title: "Наборы", items: [
+      { name: "Праздничный набор на двоих", desc: "2 напитка и 2 десерта на выбор", price: "6 500 ₸" },
+      { name: "Подарочная коробка",         desc: "6 пряников и чай в крафт-коробке", price: "5 200 ₸" }
+    ]}
+  ]
+};
+
+/* ============================================================
+   Ниже трогать не нужно
+   ============================================================ */
+const ICONS = {
+  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
+  ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>',
+  wa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.5c.3 2.2 2.3 4.2 4.5 4.5l1.3-1.3-1.8-1-.8.6c-.7-.4-1.4-1.1-1.8-1.8l.6-.8-1-1.8z" fill="currentColor" stroke="none"/></svg>',
+  gis:'2ГИС',
+  map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  chev:'<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'
+};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// гирлянда
+['#c0283d','#e6b85c','#2fa36b','#4aa8d8','#c0283d','#e6b85c','#2fa36b','#4aa8d8','#c0283d','#e6b85c','#2fa36b']
+  .forEach(c => { const b = document.createElement('i'); b.className = 'bulb'; b.style.setProperty('--c', c); $('garland').appendChild(b); });
+
+// отсчёт до Нового года (только в декабре и первые дни января)
+(function(){
+  const now = new Date(), el = $('count');
+  const ny = now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear();
+  if (now.getMonth() === 11) {
+    const d = Math.ceil((new Date(ny, 0, 1) - now) / 864e5);
+    const w = d % 10 === 1 && d % 100 !== 11 ? 'день' : (d % 10 >= 2 && d % 10 <= 4 && (d % 100 < 12 || d % 100 > 14)) ? 'дня' : 'дней';
+    el.textContent = d <= 0 ? 'С Новым годом!' : 'До Нового года ' + d + ' ' + w;
+    el.hidden = false;
+  } else if (now.getMonth() === 0 && now.getDate() <= 10) {
+    el.textContent = 'С Новым годом!'; el.hidden = false;
+  }
+  $('foot').textContent = 'С Новым ' + ny + ' годом!';
+})();
+
+// шапка
+document.title = CONFIG.name;
+$('name').textContent = CONFIG.name;
+$('tagline').textContent = CONFIG.tagline;
+if (CONFIG.logo) {
+  const img = document.createElement('img'); img.src = CONFIG.logo; img.alt = CONFIG.name; $('logo').appendChild(img);
+} else {
+  const m = CONFIG.name.match(/[А-Яа-яA-Za-z]/); $('logo').textContent = (m ? m[0] : '★').toUpperCase();
+}
+
+const links = $('links'), menuBox = $('menu');
+function linkBtn(href, cls, icon, title, sub) {
+  const a = document.createElement('a');
+  a.className = 'btn'; a.href = href; a.target = '_blank'; a.rel = 'noopener';
+  a.innerHTML = `<span class="ico ${cls}">${icon}</span><span>${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ''}</span>`;
+  return a;
+}
+
+if (CONFIG.menu && CONFIG.menu.length) {
+  const b = document.createElement('button');
+  b.className = 'btn'; b.type = 'button';
+  b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'menu');
+  b.innerHTML = `<span class="ico i-menu">${ICONS.menu}</span><span>Меню</span>${ICONS.chev}`;
+  b.addEventListener('click', () => {
+    const open = menuBox.hidden;
+    menuBox.hidden = !open; b.setAttribute('aria-expanded', open);
+    if (open) menuBox.scrollIntoView({behavior:'smooth', block:'nearest'});
+  });
+  links.append(b, menuBox);
+
+  const tabs = document.createElement('div'); tabs.className = 'tabs'; tabs.setAttribute('role', 'tablist');
+  const list = document.createElement('ul'); list.className = 'items';
+  menuBox.append(tabs, list);
+  const show = i => {
+    [...tabs.children].forEach((t, n) => t.setAttribute('aria-selected', n === i));
+    list.innerHTML = CONFIG.menu[i].items.map(it => `
+      <li class="item"><div><b>${esc(it.name)}</b>${it.desc ? `<span class="d">${esc(it.desc)}</span>` : ''}</div>
+      <div class="price">${esc(it.price)}</div></li>`).join('');
+  };
+  CONFIG.menu.forEach((cat, i) => {
+    const t = document.createElement('button');
+    t.className = 'tab'; t.type = 'button'; t.setAttribute('role', 'tab'); t.textContent = cat.title;
+    t.addEventListener('click', () => show(i)); tabs.appendChild(t);
+  });
+  show(0);
+}
+if (CONFIG.instagram) links.appendChild(linkBtn(CONFIG.instagram, 'i-ig', ICONS.ig, 'Instagram', 'Новости и фото'));
+if (CONFIG.whatsapp) {
+  const url = 'https://wa.me/' + CONFIG.whatsapp.replace(/\D/g, '') + (CONFIG.whatsappText ? '?text=' + encodeURIComponent(CONFIG.whatsappText) : '');
+  links.appendChild(linkBtn(url, 'i-wa', ICONS.wa, 'WhatsApp', 'Забронировать столик'));
+}
+if (CONFIG.gis) links.appendChild(linkBtn(CONFIG.gis, 'i-2gis', ICONS.gis, '2ГИС', 'Отзывы и режим работы'));
+if (CONFIG.location) links.appendChild(linkBtn(CONFIG.location, 'i-map', ICONS.map, 'Как добраться', CONFIG.locationNote));
+
+// снегопад (выключается при «уменьшении движения» и в фоновой вкладке)
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv = $('snow'), cx = cv.getContext('2d');
+  let w, h, flakes = [], raf;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  function size(){
+    w = innerWidth; h = innerHeight;
+    cv.width = w * dpr; cv.height = h * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(60, w / 9));
+    flakes = Array.from({length:n}, () => ({x:Math.random()*w, y:Math.random()*h, r:1+Math.random()*2.4, v:.35+Math.random()*.8, s:Math.random()*6.28}));
+  }
+  function tick(){
+    cx.clearRect(0, 0, w, h); cx.fillStyle = 'rgba(255,255,255,.8)';
+    for (const f of flakes) {
+      f.y += f.v; f.s += .012; f.x += Math.sin(f.s) * .4;
+      if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+      cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.283); cx.fill();
+    }
+    raf = requestAnimationFrame(tick);
+  }
+  size(); addEventListener('resize', size); tick();
+  document.addEventListener('visibilitychange', () => { cancelAnimationFrame(raf); if (!document.hidden) tick(); });
+})();
+</script>
+</body>
+</html>
